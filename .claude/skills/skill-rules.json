@@ -1,0 +1,72 @@
+{
+  "skills": {
+    "frontend": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "promptTriggers": {
+        "keywords": [
+          "컴포넌트", "화면", "UI", "페이지", "스타일",
+          "component", "page", "frontend", "tailwind",
+          "react", "tsx", "jsx", "hooks", "useState"
+        ],
+        "intentPatterns": [
+          "(만들|추가|수정|고쳐).*(컴포넌트|페이지|화면|UI)",
+          "(스타일|디자인).*(적용|변경|수정)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "app/**/*.tsx",
+          "components/**/*.tsx",
+          "app/**/*.css"
+        ]
+      }
+    },
+    "backend": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "promptTriggers": {
+        "keywords": [
+          "API", "라우트", "서버", "백엔드", "인증",
+          "route", "endpoint", "backend", "auth",
+          "fetch", "request", "response"
+        ],
+        "intentPatterns": [
+          "(만들|추가|수정).*(API|라우트|엔드포인트)",
+          "(서버|백엔드).*(로직|코드)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "app/api/**/*.ts",
+          "lib/server/**/*.ts",
+          "middleware.ts"
+        ]
+      }
+    },
+    "database": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "promptTriggers": {
+        "keywords": [
+          "DB", "데이터베이스", "스키마", "마이그레이션", "쿼리", "테이블",
+          "schema", "migration", "query", "table", "prisma", "database"
+        ],
+        "intentPatterns": [
+          "(스키마|테이블).*(만들|추가|변경)",
+          "마이그레이션"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "prisma/**",
+          "db/**",
+          "lib/db/**"
+        ]
+      }
+    }
+  }
+}
