@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "@xyflow/react/dist/style.css";
 
 :root {
   --background: #ffffff;
@@ -23,4 +24,80 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* React Flow 노드 래퍼 기본 스타일 제거 (border, padding이 커스텀 노드 레이아웃 깨뜨림) */
+.react-flow__node {
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  font-size: inherit !important;
+}
+
+/* 핸들: 10px, 항상 약하게 표시 (호버 시 선명) */
+.react-flow__handle {
+  width: 10px !important;
+  height: 10px !important;
+  background: #9ca3af !important;
+  border: 2px solid #fff !important;
+  border-radius: 50% !important;
+  overflow: visible !important;
+  opacity: 0.45;
+  transition: opacity 0.15s;
+}
+
+/* 핸들 자식 레이블 (참/거짓 등) — 기본 숨김 */
+.react-flow__handle .h-label {
+  position: absolute;
+  z-index: 20;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  white-space: nowrap;
+  font-size: 9px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  line-height: 1;
+}
+/* 위치: 핸들 엣지 바깥쪽 중앙 */
+.react-flow__handle.react-flow__handle-top    .h-label { bottom: 100%; margin-bottom: 4px; left: 50%; transform: translateX(-50%); }
+.react-flow__handle.react-flow__handle-bottom .h-label { top:    100%; margin-top:    4px; left: 50%; transform: translateX(-50%); }
+.react-flow__handle.react-flow__handle-left   .h-label { right:  100%; margin-right:  4px; top:  50%; transform: translateY(-50%); }
+.react-flow__handle.react-flow__handle-right  .h-label { left:   100%; margin-left:   4px; top:  50%; transform: translateY(-50%); }
+
+/* label-mode-show: 항상 표시 */
+.label-mode-show .react-flow__handle .h-label { opacity: 1; pointer-events: all; }
+/* label-mode-hide: 노드 호버 시 표시 (기본) */
+.label-mode-hide .react-flow__node:hover .react-flow__handle .h-label { opacity: 1; pointer-events: all; }
+/* label-mode-lock: 표시 안 함 */
+.label-mode-lock .react-flow__handle .h-label { display: none; }
+
+/* 10px 핸들 오프셋 */
+.react-flow__handle-right  { right:  -5px !important; }
+.react-flow__handle-left   { left:   -5px !important; }
+.react-flow__handle-top    { top:    -5px !important; }
+.react-flow__handle-bottom { bottom: -5px !important; }
+
+.react-flow__node:hover .react-flow__handle,
+.react-flow__handle:hover {
+  opacity: 1;
+}
+
+/* 포트 종류별 핸들 색상 + 항상 인터랙티브 */
+.react-flow__handle.h-in    { background: #3b82f6 !important; pointer-events: all; cursor: crosshair; }
+.react-flow__handle.h-out   { background: #f97316 !important; pointer-events: all; cursor: crosshair; }
+.react-flow__handle.h-true  { background: #16a34a !important; pointer-events: all; cursor: crosshair; }
+.react-flow__handle.h-false { background: #dc2626 !important; pointer-events: all; cursor: crosshair; }
+
+/* 숫자 입력 스피너 제거 */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
 }

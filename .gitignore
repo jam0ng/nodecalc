@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/app/generated/prisma
+
+# Claude Code 내부 설정 (개인용)
+.claude/
+
+# SQLite DB 파일
+*.db
+*.db-shm
+*.db-wal
